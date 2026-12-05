@@ -1,5 +1,6 @@
 """Candidate moment picker based on loudness peaks, transcript hook phrases, and chat spikes."""
 
+import logging
 import subprocess
 import math
 import re
@@ -9,6 +10,8 @@ from typing import List, Dict, Any, Optional, Set
 import numpy as np
 from .config import find_ffmpeg
 from .ranker import calculate_score
+
+logger = logging.getLogger("clipper.candidate_picker")
 
 @dataclass
 class CandidateMoment:
